@@ -21,6 +21,36 @@ class Vehicles:
         self.__euro_standard = euro_standard
 
     def set_count(self, count):
-            self.__count = count
+        self.__count = count
 
+    def __str__(self):
+        return "Area: " + str(self.get_area()) + ", Euro Standard: " + str(self.get_euro_standard()) + ", Count: " + str(self.get_count()) 
     
+    
+class Moto(Vehicles):
+    def __init__(self, area, euro_standard, count, engine_size):
+        super().__init__ (area, euro_standard, count)
+        self.__engine_size = engine_size
+
+    def get_engine_size(self):
+        return self.__engine_size
+
+    def set_engine_size(self, engine_size):
+        self.__engine_size = engine_size
+    
+    def __str__(self):
+        return super().__str__() + ", Engine Size: " + str(self.get_engine_size())
+
+class Bus(Vehicles):
+    def __init__(self, area, euro_standard, count, use_type):
+        super().__init__ (area, euro_standard, count)
+        self.__use_type = use_type
+
+    def get_use_type(self):
+        return self.__use_type
+
+    def set_use_type(self, use_type):
+        self.__use_type = use_type
+    
+    def __str__(self):
+        return super().__str__() + ", Use Type: " + str(self.get_use_type())
