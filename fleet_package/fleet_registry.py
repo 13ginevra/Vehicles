@@ -1,3 +1,5 @@
+import csv
+
 class Vehicles: 
     """ This class represents a Vehicle ."""
     def __init__ (self, area, euro_standard, count):
@@ -62,3 +64,7 @@ class FleetRegistry:
     def add_vehicle(self, vehicle):
         self.vehicles.append(vehicle)
 
+
+    @classmethod
+    def load_from_cvs(cls, moto_file, bus_file):
+        c=c
