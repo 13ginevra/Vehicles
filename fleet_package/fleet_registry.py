@@ -95,5 +95,30 @@ class FleetRegistry:
 
                     registry.add_vehicle(vehicle)
 
+        with open(bus_file, mode='r', newline='') as file:
+            reader = csv.DictReader(file, delimiter=',')
 
+            euro_columns = [
+                column for column in reader.fieldnames
+                if column.startswith("EURO ")
+            ]
 
+            for row in reader:
+                row = {key.strip(): value for key, value in row.items()}
+
+                area = row["AREA GEOGRAFICA"]
+                use_type = row["USO"]
+
+                for euro in euro_columns:
+                    count = int(float(row[euro])) if row[euro] else 0
+
+                    vehicle = Bus(
+                        area,
+                        euro,
+                        count,
+                        use_type
+                    )
+
+                    registry.add_vehicle(vehicle)
+
+        return registry
