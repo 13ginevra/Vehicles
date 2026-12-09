@@ -4,7 +4,7 @@ import argparse
 
 from fleet_package.fleet_module import vehicles
 from fleet_package.fleet_module import get_top_vehicle_counts_by_euro_limit
-from fleet_package.fleet_registry import FleetRegistry
+from fleet_package.fleet_registry import Fleet_Registry
 
 def get_euro_standards():
     """Return the list of Euro standards found in the data (e.g. 0, 1, 5B)."""
@@ -46,3 +46,9 @@ if __name__ == "__main__":
     get_top_vehicle_counts_by_euro_limit(
         args.type, args.max_euro_standard, args.top
     )
+
+
+registry = Fleet_Registry.load_from_csv(
+    "moto.csv",
+    "bus.csv"
+)
