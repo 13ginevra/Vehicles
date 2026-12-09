@@ -57,7 +57,7 @@ class Bus(Vehicles):
     def __str__(self):
         return super().__str__() + ", Use Type: " + str(self.get_use_type())
 
-class Flee_Registry:
+class FleeRegistry:
     def __init__(self):
         self.vehicles = []
 
