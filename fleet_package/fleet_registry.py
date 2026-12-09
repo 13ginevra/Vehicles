@@ -55,11 +55,10 @@ class Bus(Vehicles):
     def __str__(self):
         return super().__str__() + ", Use Type: " + str(self.get_use_type())
 
-class Fleetregistry:
+class FleetRegistry:
     def __init__(self):
         self.vehicles = []
 
     def add_vehicle(self, vehicle):
         self.vehicles.append(vehicle)
 
-        
