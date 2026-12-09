@@ -52,3 +52,29 @@ registry = Fleet_Registry.load_from_csv(
     "moto.csv",
     "bus.csv"
 )
+
+parser = argparse.ArgumentParser(
+    description="Query top vehicle counts by type and emission standard from the national fleet dataset."
+)
+
+parser.add_argument(
+    "--type",
+    type=str,
+    required=True,
+    choices=["moto", "bus"],
+    help="Type of vehicle to query (choose from: moto, bus)"
+)
+
+parser.add_argument(
+    "--top",
+    type=int,
+    required=True,
+    help="Number of top records to display (e.g. 3)"
+)
+
+parser.add_argument(
+    "--max_euro_standard",
+    type=str,
+    required=True,
+    help="Maximum Euro emission standard upper limit (e.g. EURO 0)"
+)
