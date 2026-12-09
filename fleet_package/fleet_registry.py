@@ -68,25 +68,22 @@ class FleetRegistry:
     @classmethod
     def load_from_csv(cls, moto_file, bus_file):
         registry = cls()
+
         with open(moto_file, mode='r', newline='') as file:
             reader = csv.DictReader(file, delimiter=',')
 
-
-            # Identify Euro columns dynamically
             euro_columns = [
                 column for column in reader.fieldnames
                 if column.startswith("EURO ")
             ]
 
             for row in reader:
-
                 row = {key.strip(): value for key, value in row.items()}
 
                 area = row["AREA GEOGRAFICA"]
                 engine_size = row["FASCIA"]
 
                 for euro in euro_columns:
-
                     count = int(float(row[euro])) if row[euro] else 0
 
                     vehicle = Moto(
@@ -99,4 +96,4 @@ class FleetRegistry:
                     registry.add_vehicle(vehicle)
 
 
-            
+
