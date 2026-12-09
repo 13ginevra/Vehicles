@@ -66,5 +66,9 @@ class FleetRegistry:
 
 
     @classmethod
-    def load_from_cvs(cls, moto_file, bus_file):
-        c=c
+    def load_from_csv(cls, moto_file, bus_file):
+        registry = cls()
+        with open(moto_file, mode='r', newline='') as file:
+            reader = csv.DictReader(file, delimiter=',')
+
+            
