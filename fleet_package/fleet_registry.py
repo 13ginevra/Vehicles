@@ -144,6 +144,14 @@ class Fleet_Registry:
         ))
 
         return valid_euros
+    
+    def validate_euro(self, vehicle_type, euro_str):
+        valid_euros = self.get_valid_euros(vehicle_type)
+        if euro_str not in valid_euros:
+            raise ValueError(
+                f"Invalid Euro standard '{euro_str}' for vehicle type '{vehicle_type}'. "
+                f"Valid standards are: {valid_euros}"
+            )
 
 
 
