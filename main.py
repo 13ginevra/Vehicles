@@ -87,3 +87,7 @@ results = registry.get_top_vehicle_counts_by_euro_limit(
 
 if not results:
     print("No matching vehicles found.")
+    
+else:
+    for vehicle in results:
+        print(vehicle)
