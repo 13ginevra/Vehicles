@@ -153,6 +153,24 @@ class Fleet_Registry:
                 f"Valid standards are: {valid_euros}"
             )
 
+    def get_top_vehicle_counts_by_euro_limit(self, vehicle_type, top_n, max_euro_standard):
+        valid_euros = self.get_valid_euros(vehicle_type)
+        max_index = valid_euros.index(max_euro_standard)
+        if vehicle_type == "moto":
+            vehicle_class = Moto
+        else:
+            vehicle_class = Bus
+        filtered_vehicles = [
+            vehicle for vehicle in self.vehicles
+            if isinstance(vehicle, vehicle_class)
+            and valid_euros.index(vehicle.get_euro_standard()) <= max_index
+        ]
+        sorted_vehicles = sorted(
+            filtered_vehicles,
+            key=lambda vehicle: vehicle.get_count(),
+            reverse=True
+        )
+        return sorted_vehicles[:top_n]
 
 
-    
+        
