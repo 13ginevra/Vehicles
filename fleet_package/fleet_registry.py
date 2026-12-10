@@ -122,4 +122,29 @@ class Fleet_Registry:
                     registry.add_vehicle(vehicle)
 
         return registry
+    
+    def get_valid_euros(self, vehicle_type):
+        if vehicle_type == "moto":
+            vehicles = [
+                vehicle for vehicle in self.vehicles
+                if isinstance(vehicle, Moto)
+            ]
 
+        if vehicle_type == "bus":
+            vehicles = [
+                vehicle for vehicle in self.vehicles
+                if isinstance(vehicle, Bus)
+            ]
+
+        if vehicle_type != "moto" and vehicle_type != "bus":
+            raise ValueError("Invalid vehicle type")
+
+        valid_euros = sorted(set(
+            vehicle.get_euro_standard() for vehicle in vehicles
+        ))
+
+        return valid_euros
+
+
+
+    
