@@ -2,3 +2,24 @@ import unittest
 import os
 
 from fleet_package.fleet_registry import Fleet_Registry, Vehicle, Moto, Bus
+
+
+class TestFleetRegistryModule(unittest.TestCase):
+    def setUp(self):
+        """Create temporary CSV files before every test."""
+        self.moto_file = "test_moto_temp.csv"
+        self.bus_file = "test_bus_temp.csv"
+
+        # same headers as the real files; the last row of each file has
+        # empty cells, which the loader must read as 0 vehicles
+        with open(self.moto_file, "w", newline="") as f:
+            f.write(" AREA GEOGRAFICA , FASCIA , EURO 0 , EURO 1 , EURO 2 \n")
+            f.write("ITALIA CENTRALE,Fino a 125,100,50,10\n")
+            f.write("ITALIA SUD,251 - 750,300,20,5\n")
+            f.write("ISOLE,Oltre 750,,,\n")
+
+        with open(self.bus_file, "w", newline="") as f:
+            f.write(" AREA GEOGRAFICA , USO , EURO 0 , EURO 1 , EURO 6 \n")
+            f.write("ITALIA CENTRALE,Pubblico,40,30,200\n")
+            f.write("ITALIA SUD,Privato,60,10,90\n")
+            f.write("ISOLE,Noleggio,,,\n")
