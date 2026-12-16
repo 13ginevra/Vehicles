@@ -25,8 +25,43 @@ class TestFleetRegistryModule(unittest.TestCase):
             f.write("ISOLE,Noleggio,,,\n")
 
     def tearDown(self):
-            if os.path.exists(self.moto_file):
-                os.remove(self.moto_file)
+        if os.path.exists(self.moto_file):
+            os.remove(self.moto_file)
     
-            if os.path.exists(self.bus_file):
-                os.remove(self.bus_file)
+        if os.path.exists(self.bus_file):
+            os.remove(self.bus_file)
+
+    def test_smoke_vehicles(self):
+        """Create a Moto and a Bus by hand and check getters, setters, __str__."""
+        moto = Moto("ITALIA SUD", "3", 150, "251 - 750")
+        bus = Bus("ITALIA CENTRALE", "6B", 40, "Pubblico")
+
+        # getters of the Moto
+        self.assertEqual(moto.get_area(), "ITALIA SUD")
+        self.assertEqual(moto.get_euro_standard(), "3")
+        self.assertEqual(moto.get_count(), 150)
+        self.assertEqual(moto.get_engine_size(), "251 - 750")
+
+        # getters of the Bus
+        self.assertEqual(bus.get_area(), "ITALIA CENTRALE")
+        self.assertEqual(bus.get_euro_standard(), "6B")
+        self.assertEqual(bus.get_count(), 40)
+        self.assertEqual(bus.get_use_type(), "Pubblico")
+
+        # setters
+        moto.set_count(200)
+        moto.set_engine_size("Fino a 125")
+        bus.set_use_type("Privato")
+        self.assertEqual(moto.get_count(), 200)
+        self.assertEqual(moto.get_engine_size(), "Fino a 125")
+        self.assertEqual(bus.get_use_type(), "Privato")
+
+        # overridden __str__ methods
+        self.assertEqual(
+            str(moto),
+            "Count: 200, Type: Moto, Area: ITALIA SUD, "
+            "Engine Size: Fino a 125, Euro Std: 3")
+        self.assertEqual(
+            str(bus),
+            "Count: 40, Type: Bus, Area: ITALIA CENTRALE, "
+            "Use Type: Privato, Euro Std: 6B")
