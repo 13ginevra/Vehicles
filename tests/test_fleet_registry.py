@@ -65,3 +65,13 @@ class TestFleetRegistryModule(unittest.TestCase):
             str(bus),
             "Count: 40, Type: Bus, Area: ITALIA CENTRALE, "
             "Use Type: Privato, Euro Std: 6B")
+
+    def test_validate_euro(self):
+        """Check valid and invalid vehicle types and Euro standards."""
+        registry = Fleet_Registry.load_from_csv(self.moto_file, self.bus_file)
+
+        self.assertTrue(registry.validate_euro("moto", "0"))
+        self.assertTrue(registry.validate_euro("bus", "5B"))
+        self.assertFalse(registry.validate_euro("moto", "5B"))
+        self.assertFalse(registry.validate_euro("bus", "9"))
+        self.assertFalse(registry.validate_euro("car", "0"))
