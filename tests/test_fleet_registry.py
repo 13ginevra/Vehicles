@@ -75,3 +75,63 @@ class TestFleetRegistryModule(unittest.TestCase):
         self.assertFalse(registry.validate_euro("moto", "5B"))
         self.assertFalse(registry.validate_euro("bus", "9"))
         self.assertFalse(registry.validate_euro("car", "0"))
+
+    def test_csv_loading_and_query(self):
+        """Test CSV loading and vehicle query."""
+
+        # Load the temporary CSV files
+        registry = Fleet_Registry.load_from_csv(
+            self.moto_file,
+            self.bus_file
+        )
+
+        # Check that all vehicles have been loaded
+        self.assertEqual(len(registry.vehicles), 18)
+
+        # Check the number of Moto and Bus objects
+        motos = [
+            vehicle for vehicle in registry.vehicles
+            if isinstance(vehicle, Moto)
+        ]
+        buses = [
+            vehicle for vehicle in registry.vehicles
+            if isinstance(vehicle, Bus)
+        ]
+
+        self.assertEqual(len(motos), 9)
+        self.assertEqual(len(buses), 9)
+
+        # Test Moto query: maximum Euro standard 1, top 3
+        moto_results = registry.get_top_vehicle_counts_by_euro_limit(
+            "moto", 3, "1"
+        )
+
+        self.assertEqual(
+            [vehicle.get_count() for vehicle in moto_results],
+            [300, 100, 50]
+        )
+
+        self.assertTrue(
+            all(isinstance(vehicle, Moto) for vehicle in moto_results)
+        )
+
+        self.assertTrue(
+            all(
+                vehicle.get_euro_standard() in ["0", "1"]
+                for vehicle in moto_results
+            )
+        )
+
+        # Test Bus query: maximum Euro standard 1, top 2
+        bus_results = registry.get_top_vehicle_counts_by_euro_limit(
+            "bus", 2, "1"
+        )
+
+        self.assertEqual(
+            [vehicle.get_count() for vehicle in bus_results],
+            [60, 40]
+        )
+
+        self.assertTrue(
+            all(isinstance(vehicle, Bus) for vehicle in bus_results)
+        )
