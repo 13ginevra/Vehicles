@@ -23,3 +23,10 @@ class TestFleetRegistryModule(unittest.TestCase):
             f.write("ITALIA CENTRALE,Pubblico,40,30,200\n")
             f.write("ITALIA SUD,Privato,60,10,90\n")
             f.write("ISOLE,Noleggio,,,\n")
+
+    def tearDown(self):
+            if os.path.exists(self.moto_file):
+                os.remove(self.moto_file)
+    
+            if os.path.exists(self.bus_file):
+                os.remove(self.bus_file)

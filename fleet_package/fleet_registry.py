@@ -178,9 +178,4 @@ class Fleet_Registry:
         )
         return sorted_vehicles[:top_n]
 
-    def tearDown(self):
-        if os.path.exists(self.moto_file):
-            os.remove(self.moto_file)
-
-        if os.path.exists(self.bus_file):
-            os.remove(self.bus_file)
+    
